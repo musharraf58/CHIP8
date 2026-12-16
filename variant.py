@@ -20,7 +20,7 @@ BG_COLOUR = (0, 0, 0)
 
 # The three games we analyse in week 3 (our choice: the sheet left these blank)
 GAMES = {
-    "br8kout":      "roms/games/br8kout.ch8",       # action game, lots of sprites
-    "caveexplorer": "roms/games/caveexplorer.ch8",  # maze / map game
-    "mastermind":   "roms/games/mastermind.ch8",    # puzzle game, lots of logic
+    "br8kout":      "roms/games/br8kout.ch8",       # Breakout clone: ball, paddle, bricks
+    "flightrunner": "roms/games/flightrunner.ch8",  # fly through a scrolling tunnel
+    "caveexplorer": "roms/games/caveexplorer.ch8",  # turn-based map: waits for keys (FX0A)
 }

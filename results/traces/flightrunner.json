@@ -1,0 +1,42 @@
+{
+  "frames": 7200,
+  "seconds": 120.0,
+  "instructions": 50079,
+  "groups": {
+    "control": 25154,
+    "data": 20396,
+    "alu": 4529
+  },
+  "per_opcode": {
+    "6XNN": 8032,
+    "4XNN": 5697,
+    "3XNN": 4231,
+    "DXYN": 4059,
+    "1NNN": 3391,
+    "8XY4": 3384,
+    "FX07": 3355,
+    "2NNN": 3164,
+    "EXA1": 3156,
+    "00EE": 3148,
+    "8XY0": 2949,
+    "5XY0": 2367,
+    "ANNN": 1206,
+    "8XY5": 1042,
+    "FX15": 790,
+    "7XNN": 53,
+    "CXNN": 45,
+    "FX1E": 5,
+    "00E0": 5
+  },
+  "total_cycles": 98726,
+  "cpi": 1.971405179815891,
+  "cpu_time_s": 0.098726,
+  "taken_branches": 20463,
+  "load_use_stalls": 0,
+  "load_use_stalls_any_ld": 8022,
+  "pipeline_cycles": 91009,
+  "pipeline_cpi": 1.8173086523293196,
+  "pipeline_cpi_any_ld": 1.9774955570199086,
+  "pipeline_cpu_time_s": 0.09100899999999999,
+  "memory_accesses": 105885
+}
