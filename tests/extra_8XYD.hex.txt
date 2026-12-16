@@ -1,0 +1,56 @@
+; Team F extra instruction test: 8XYD  ->  VX = |VX - VY|
+;
+; The program runs three tests and prints each result as 3 decimal digits:
+;   line 1:  |200 - 20|  = 180   (VX is bigger)
+;   line 2:  |20 - 200|  = 180   (VY is bigger, result must still be positive)
+;   line 3:  |7 - 7|     = 000   (equal values, using other registers V5 and V6)
+;
+; Expected screen:   180
+;                    180
+;                    000
+;
+; Build:  python tests/build_hex.py tests/extra_8XYD.hex.txt tests/extra_8XYD.ch8
+; Run:    python main.py tests/extra_8XYD.ch8
+;
+; Format: ADDRESS: OPCODE  ; comment    (the builder checks every address)
+
+0x200: 00E0   ; clear the screen
+
+; ---- test 1: VX > VY ----
+0x202: 60C8   ; V0 = 200
+0x204: 6114   ; V1 = 20
+0x206: 801D   ; V0 = |V0 - V1|  -> 180
+0x208: 6E04   ; VE = 4  (y position of line 1)
+0x20A: 2224   ; call SHOW (prints V0)
+
+; ---- test 2: VX < VY ----
+0x20C: 6014   ; V0 = 20
+0x20E: 61C8   ; V1 = 200
+0x210: 801D   ; V0 = |V0 - V1|  -> 180
+0x212: 6E0D   ; VE = 13 (line 2)
+0x214: 2224   ; call SHOW
+
+; ---- test 3: equal values, different registers ----
+0x216: 6507   ; V5 = 7
+0x218: 6607   ; V6 = 7
+0x21A: 856D   ; V5 = |V5 - V6|  -> 0
+0x21C: 8050   ; V0 = V5
+0x21E: 6E16   ; VE = 22 (line 3)
+0x220: 2224   ; call SHOW
+
+0x222: 1222   ; jump to itself = stop here
+
+; ---- SHOW: print V0 as 3 decimal digits at x = 24, y = VE ----
+0x224: A300   ; I = 0x300 (free memory used as scratch)
+0x226: F033   ; memory[I..I+2] = hundreds, tens, ones of V0
+0x228: F265   ; V0, V1, V2 = those three digits
+0x22A: 6D18   ; VD = 24 (x position)
+0x22C: F029   ; I = font sprite of V0 (hundreds)
+0x22E: DDE5   ; draw it at (VD, VE), 5 rows
+0x230: 7D05   ; x += 5
+0x232: F129   ; I = font sprite of V1 (tens)
+0x234: DDE5   ; draw
+0x236: 7D05   ; x += 5
+0x238: F229   ; I = font sprite of V2 (ones)
+0x23A: DDE5   ; draw
+0x23C: 00EE   ; return
