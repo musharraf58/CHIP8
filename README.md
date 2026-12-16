@@ -9,7 +9,7 @@ project sheet, adds our variant instruction **8XYD** (VX = |VX - VY|), draws
 | Role | Member |
 |---|---|
 | CPU (week 1) + performance analysis (week 3) | Musharraf Amadbekov |
-| Input/output: window, keypad, sound (week 2) | Alimzhan |
+| Input/output: window, keypad, sound (week 2) | Alimzhan Kamiev|
 
 ## Install
 
