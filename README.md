@@ -116,4 +116,4 @@ python analysis/cache_sim.py && python analysis/report.py
 | `analysis/` | autoplay, cache simulator, tables and graphs |
 | `tests/` | unit tests, 8XYD test program and its hex builder |
 | `roms/tests/` | Timendus CHIP-8 test suite (GPL-3.0, github.com/Timendus/chip8-test-suite) |
-| `roms/games/` | games from the CHIP-8 Archive (github.com/JohnEarnest/chip8Archive) |
+| `roms/games/` | games from the CHIP-8 Archive, CC0 (github.com/JohnEarnest/chip8Archive) |
