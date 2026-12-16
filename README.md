@@ -1,4 +1,4 @@
-# CHIP-8 Retro Game Console - Team F
+# CHIP-8 Retro Game Console - Team F github: git@github.com:musharraf58/CHIP8.git
 
 COMP 3021 Computer Architecture, Fall 2026 - Final Project.
 
